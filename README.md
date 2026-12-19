@@ -1,10 +1,12 @@
+**繁體中文**　·　[简体中文](README.zh-Hans.md)　·　[English](README.en.md)　·　[Tiếng Việt · Quốc ngữ](README.vi.md)　·　[Chữ Nôm · 𡨸喃](README.nom.md)
+
 ![悠然黑 · Yuran Han Medium 500](docs/cover.png)
 
 # 悠然黑 Yuran Han
 
 [線上試字](https://sanotokirisame.github.io/YuranHan/)　·　[下載兩款字型](https://github.com/sanotokirisame/YuranHan/releases/download/v1.030/YuranHan-1.030-Fonts.zip)　·　[版本說明](https://github.com/sanotokirisame/YuranHan/releases/tag/v1.030)
 
-悠然黑是一款從 [悠哉（Yozai）](https://github.com/lxgw/yozai-font) 衍生的手寫風格字型。保留原作的運筆，補入更多漢字，也讓越南文和法文能與中文一起排印。
+悠然黑是一款**偏向傳承字形**的手寫風格字型，衍生自 LXGW 的[悠哉（Yozai）](https://github.com/lxgw/yozai-font)。沿用悠哉的手寫筆意，在選擇部件寫法時偏向傳統印刷字形，部分細節參照日文印刷慣例。字庫兼收繁簡漢字，也補入了部分越南喃字。
 
 ## 和悠哉原版比一比
 
@@ -44,11 +46,11 @@
 
 ## 來源與授權
 
-悠然黑由 [@sanotokirisame](https://github.com/sanotokirisame) 整理發布，是獨立衍生作品。
+悠然黑由 [@sanotokirisame](https://github.com/sanotokirisame) 整理發布，是獨立衍生作品。**gpt-6.3-astra 參與本字型的製作。**
 
 - 原作為 Y.OzVox 的 Y.OzFont 與 LXGW（落霞孤鶩）的[悠哉](https://github.com/lxgw/yozai-font)。試字對照使用 [LXGW 發布的 Medium 0.868](https://github.com/lxgw/yozai-font/releases/tag/v0.868)。
 - 補字參考 MORI Takayuki 的 [Gothic Nguyen](https://github.com/TKYKmori/Gothic-Nguyen)，其上游包含 Adobe 的 [Source Han Sans](https://github.com/adobe-fonts/source-han-sans)。
-- 製作使用 Wen-Ho Wang、Po-Chyi Su 的[字生字 HanziGen](https://github.com/wangwenho/HanziGen) 輔助生成，並作部件重組及輪廓修整。字形結構參考 CJKVI、CHISE 和 Yi-Bai 的 IDS 資料。試字帖古詩選用王維《鳥鳴澗》。
+- 製作使用 Wen-Ho Wang、Po-Chyi Su 的[字生字 HanziGen](https://github.com/wangwenho/HanziGen) 輔助生成，並作部件重組及輪廓修整。字形結構參考 CJKVI、CHISE 和 Yi-Bai 的 IDS 資料。試字帖古詩選用王維《鳥鳴澗》，喃字例句選自阮攸《金雲翹傳》，用字參考《榜𡨸漢喃準常用》。
 
 ### 字型授權
 
@@ -59,6 +61,3 @@
 - **改作**　衍生字型仍須以 OFL 1.1 散布。未經相應權利人書面許可，不得以保留名稱為衍生字型命名，也不得借原作者的名義為改作背書。
 
 [悠哉的授權說明](https://github.com/lxgw/yozai-font#授权信息)列出保留名稱「悠哉」及「Yozai」。本作採用新名稱「悠然黑 / Yuran Han」。其他保留名稱與完整條款請見 [OFL.txt](OFL.txt) 及[上游授權原文](docs/fonts/Upstream-OFL.txt)。
-
-
-

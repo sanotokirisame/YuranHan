@@ -83,3 +83,6 @@ section{padding-block:24px}.top{padding:16px 16px 0}.entry{gap:6px;padding:8px}.
 @media(max-width:380px){nav div{gap:10px}.get{padding:7px 9px}.get svg,#save svg{display:none}.top{padding-inline:12px}.tools{font-size:13px;padding:12px 8px}.check{margin-right:0}#result{padding:0 12px}}
 
 @media(max-width:505px){#samples{display:grid;grid-template-columns:repeat(3,1fr)}#samples button{padding-inline:1px}.hero:before{background:linear-gradient(90deg,#faf9f2 0%,#faf9f2ca 39%,transparent 72%)}}
+
+.languages{font-size:15px;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:505px){#samples button:last-child{grid-column:1/-1}}

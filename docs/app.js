@@ -2,6 +2,7 @@
 const $=q=>document.querySelector(q);
 const input=$('#entry'), size=$('#size'), compare=$('#compare'), result=$('#result'), statusText=$('#status'), save=$('#save');
 const samples=Object.entries(specimen.texts);
+samples.push(['Chữ Nôm','𤾓𢆥𥪝𡎝𠊛些。\nTrăm năm trong cõi người ta.']);
 const coverage={}, sequences={};
 for(const key of ['Origin','Bottom','Center','sample']){
   coverage[key]=new Set(specimen[key]);
@@ -16,6 +17,7 @@ const switchers=Array.from(document.querySelectorAll('.switch button'));
 for(const [i,[label,text]] of samples.entries()){
   const b=document.createElement('button');
   b.textContent=label;
+  if(i===6)b.title='Nguyễn Du · Truyện Kiều';
   if(i===1)b.title='王維《鳥鳴澗》';
   b.onclick=()=>{input.value=text;chosenSample=i;render()};
   $('#samples').append(b);
@@ -54,7 +56,7 @@ async function render(){
     const tag=document.createElement('div');tag.className='label';tag.append(label[0]);
     const sub=document.createElement('span');sub.textContent=label[1];tag.append(sub);
     const body=document.createElement('div');body.className='text';body.style.fontFamily=name;
-    body.lang=['zh-Hant','zh-Hant','zh-Hans','ja','vi','fr'][chosenSample]||'zh-Hant';
+    body.lang=['zh-Hant','zh-Hant','zh-Hans','ja','vi','fr','vi-Hani'][chosenSample]||'zh-Hant';
     body.style.fontSize=size.value+'px';
     let buf='';
     const flush=()=>{if(buf)body.append(document.createTextNode(buf));buf=''};
