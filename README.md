@@ -6,6 +6,16 @@
 
 悠然黑是一款從 [悠哉（Yozai）](https://github.com/lxgw/yozai-font) 衍生的手寫風格字型。保留原作的運筆，補入更多漢字，也讓越南文和法文能與中文一起排印。
 
+## 和悠哉原版比一比
+
+上半張用相同字級排出 [LXGW 的悠哉 Medium 0.868](https://github.com/lxgw/yozai-font/releases/tag/v0.868) 和悠然黑 Medium 1.030。看「聆、翎、嶺、鈴」裡的「令」，再看「遍、蝙、編、篇」裡的「扁」，可以比較兩版的筆畫走向。
+
+![悠哉原版與悠然黑同字對照，含令部、扁部、擴充漢字與越南文重音字母](docs/comparison.png)
+
+下半張的虛線框表示原版字元表未收錄該碼位。想比較自己的句子，可到[線上試字帖](https://sanotokirisame.github.io/YuranHan/)勾選「對照悠哉原版」。
+
+## 兩款標點
+
 **一種字重，兩種標點。** 兩款都是 Medium 500，可同時安裝。讀讀下面同一句話，挑一款你喜歡的。
 
 ![標點置底和置中的差異，以及簡體中文、日文、越南文、法文樣張](docs/specimen.png)
@@ -49,5 +59,6 @@
 - **改作**　衍生字型仍須以 OFL 1.1 散布。未經相應權利人書面許可，不得以保留名稱為衍生字型命名，也不得借原作者的名義為改作背書。
 
 [悠哉的授權說明](https://github.com/lxgw/yozai-font#授权信息)列出保留名稱「悠哉」及「Yozai」。本作採用新名稱「悠然黑 / Yuran Han」。其他保留名稱與完整條款請見 [OFL.txt](OFL.txt) 及[上游授權原文](docs/fonts/Upstream-OFL.txt)。
+
 
 
