@@ -1,0 +1,53 @@
+![悠然黑 · Yuran Han Medium 500](docs/cover.png)
+
+# 悠然黑 Yuran Han
+
+[線上試字](https://sanotokirisame.github.io/YuranHan/)　·　[下載兩款字型](https://github.com/sanotokirisame/YuranHan/releases/download/v1.030/YuranHan-1.030-Fonts.zip)　·　[版本說明](https://github.com/sanotokirisame/YuranHan/releases/tag/v1.030)
+
+悠然黑是一款從 [悠哉（Yozai）](https://github.com/lxgw/yozai-font) 衍生的手寫風格字型。保留原作的運筆，補入更多漢字，也讓越南文和法文能與中文一起排印。
+
+**一種字重，兩種標點。** 兩款都是 Medium 500，可同時安裝。讀讀下面同一句話，挑一款你喜歡的。
+
+![標點置底和置中的差異，以及簡體中文、日文、越南文、法文樣張](docs/specimen.png)
+
+## 怎麼用
+
+1. [下載字型包](https://github.com/sanotokirisame/YuranHan/releases/download/v1.030/YuranHan-1.030-Fonts.zip)，解壓縮後選擇一款或兩款 TTF。
+2. 在 Windows 或 macOS 上雙擊檔案，選擇安裝。已裝過悠然黑舊版的話，請先移除同名字族的舊版。
+3. 重開排版或寫作軟體，在字型選單搜尋「悠然黑」或「Yuran Han」。
+
+| 款式 | 檔案 | 橫排時的標點 |
+| --- | --- | --- |
+| 置底 | `YuranHanBottom-Medium.ttf` | 句號、逗號與頓號靠近字框下方 |
+| 置中 | `YuranHanCenter-Medium.ttf` | 句號、逗號與頓號靠近字框中央 |
+
+[試字帖](https://sanotokirisame.github.io/YuranHan/) 可以直接輸入自己的句子、切換兩款標點、對照悠哉 Medium 0.868，或儲存排版圖片。試字內容只在瀏覽器內處理。首次試排自訂文字或開啟原版對照，可能需要等待字型載入。
+
+## 收錄與修訂
+
+- 每款收錄 **36,673 個 Unicode 碼位**，包括 33,326 個漢字，另支援 343 組漢字異體序列。相較悠哉 Medium 0.868，保留其全部碼位，增加 10,667 個碼位。
+- 調整「。、，」與後字的距離。參照日文印刷字形統一「令」「扁」等部件，例如「聆、翎、鈴、遍、蝙」。
+- 支援繁簡中文、日文、越南國語字和法文常用文字。部分罕用字和異體仍可能缺字。
+- 調整度數符號及攝氏、華氏記號的間距。在支援 OpenType 的橫排環境，部分數字日期會自動排得更緊湊。
+
+遇到缺字或筆畫問題，歡迎[回報字形](https://github.com/sanotokirisame/YuranHan/issues)。請附可複製的文字、使用的款式、軟體和系統版本。若附截圖，請先遮掉個人資訊。
+
+## 來源與授權
+
+悠然黑由 [@sanotokirisame](https://github.com/sanotokirisame) 整理發布，是獨立衍生作品。
+
+- 原作為 Y.OzVox 的 Y.OzFont 與 LXGW（落霞孤鶩）的[悠哉](https://github.com/lxgw/yozai-font)。試字對照使用 [LXGW 發布的 Medium 0.868](https://github.com/lxgw/yozai-font/releases/tag/v0.868)。
+- 補字參考 MORI Takayuki 的 [Gothic Nguyen](https://github.com/TKYKmori/Gothic-Nguyen)，其上游包含 Adobe 的 [Source Han Sans](https://github.com/adobe-fonts/source-han-sans)。
+- 製作使用 Wen-Ho Wang、Po-Chyi Su 的[字生字 HanziGen](https://github.com/wangwenho/HanziGen) 輔助生成，並作部件重組及輪廓修整。字形結構參考 CJKVI、CHISE 和 Yi-Bai 的 IDS 資料。試字帖古詩選用王維《鳥鳴澗》。
+
+### 字型授權
+
+悠然黑及試字頁所用字型採用 **[SIL Open Font License 1.1（OFL）](OFL.txt)**。授權原文請見 [OFL 官方網站](https://openfontlicense.org/open-font-license-official-text/)。
+
+- **使用**　可免費用於個人及商業作品，包括印刷、網頁和軟體嵌入。用字型做出的文件或圖片不需要跟著採用 OFL。
+- **散布**　可分享或隨軟體散布字型，但不能單獨出售字型或其組件。散布字型時請保留版權聲明和 OFL 全文。
+- **改作**　衍生字型仍須以 OFL 1.1 散布。未經相應權利人書面許可，不得以保留名稱為衍生字型命名，也不得借原作者的名義為改作背書。
+
+[悠哉的授權說明](https://github.com/lxgw/yozai-font#授权信息)列出保留名稱「悠哉」及「Yozai」。本作採用新名稱「悠然黑 / Yuran Han」。其他保留名稱與完整條款請見 [OFL.txt](OFL.txt) 及[上游授權原文](docs/fonts/Upstream-OFL.txt)。
+
+
