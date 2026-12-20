@@ -2,9 +2,10 @@
 const $=q=>document.querySelector(q);
 const input=$('#entry'), size=$('#size'), compare=$('#compare'), result=$('#result'), statusText=$('#status'), save=$('#save');
 const samples=Object.entries(specimen.texts);
-samples.push(['Chữ Nôm','𤾓𢆥𥪝𡎝𠊛些。\nTrăm năm trong cõi người ta.']);
+const baseline=$('#baseline');
+const refs={Origin:['悠哉','原版 0.868'],Silk:['悠然黑','1.030 置底'],YOz:['Y.OzFont','YOzN 18.00']};
 const coverage={}, sequences={};
-for(const key of ['Origin','Bottom','Center','sample']){
+for(const key of ['Origin','Silk','YOz','Bottom','Center','sample']){
   coverage[key]=new Set(specimen[key]);
   sequences[key]=new Set(specimen[key+'VS']||[]);
 }
@@ -17,7 +18,7 @@ const switchers=Array.from(document.querySelectorAll('.switch button'));
 for(const [i,[label,text]] of samples.entries()){
   const b=document.createElement('button');
   b.textContent=label;
-  if(i===6)b.title='Nguyễn Du · Truyện Kiều';
+  if(label==='Chữ Nôm')b.title='Nguyễn Du · Truyện Kiều';
   if(i===1)b.title='王維《鳥鳴澗》';
   b.onclick=()=>{input.value=text;chosenSample=i;render()};
   $('#samples').append(b);
@@ -25,12 +26,13 @@ for(const [i,[label,text]] of samples.entries()){
 for(const b of switchers)b.onclick=()=>{choice=b.dataset.k;render()};
 function reset(){
   choice='Bottom';chosenSample=0;input.value=samples[0][1];size.value=Math.min(48,Math.floor((result.clientWidth-(innerWidth<=780?34:184))/13.4));
-  compare.checked=false;render();
+  compare.checked=false;baseline.value='Origin';render();
 }
 $('#reset').onclick=reset;
 $('#clear').onclick=()=>{input.value='';input.focus();render()};
 input.oninput=()=>{chosenSample=-1;render()};
 compare.onchange=()=>render();
+baseline.onchange=()=>{compare.checked=true;render()};
 size.oninput=()=>{
   $('#px').textContent=size.value+' px';
   for(const t of result.querySelectorAll('.text'))t.style.fontSize=size.value+'px';
@@ -40,7 +42,7 @@ async function render(){
   const str=input.value.normalize('NFC').replace(/\t/g,'    '),parts=split(str);
   const fast=parts.every(c=>supported(c,'sample'));
   const keys=choice==='Both'?['Bottom','Center']:[choice];
-  if(compare.checked)keys.unshift('Origin');
+  if(compare.checked)keys.unshift(baseline.value);
   for(const b of switchers)b.setAttribute('aria-pressed',String(choice===b.dataset.k));
   Array.from($('#samples').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(samples[i][1]===str)));
   $('#count').textContent=parts.filter(c=>c!=='\n').length+' 字';
@@ -50,13 +52,13 @@ async function render(){
   if(!str.trim()){statusText.textContent='輸入文字或選擇一段範例，即可試排。';return}
   const missing=new Set();
   const next=keys.map(k=>{
-    const name=k==='Origin'?'Origin':fast?(k==='Bottom'?'Sample':'CenterSample'):k;
-    const label=k==='Origin'?['悠哉','原版 0.868']:['悠然黑',k==='Bottom'?'標點置底':'標點置中'];
-    const box=document.createElement('div');box.className='line'+(k==='Origin'?' original':'');
+    const name=refs[k]?k:fast?(k==='Bottom'?'Sample':'CenterSample'):k;
+    const label=refs[k]||['悠然黑',k==='Bottom'?'1.050 置底':'1.050 置中'];
+    const box=document.createElement('div');box.className='line'+(refs[k]?' original':'');
     const tag=document.createElement('div');tag.className='label';tag.append(label[0]);
     const sub=document.createElement('span');sub.textContent=label[1];tag.append(sub);
     const body=document.createElement('div');body.className='text';body.style.fontFamily=name;
-    body.lang=['zh-Hant','zh-Hant','zh-Hans','ja','vi','fr','vi-Hani'][chosenSample]||'zh-Hant';
+    body.lang=specimen.langs[chosenSample]||'zh-Hant';
     body.style.fontSize=size.value+'px';
     let buf='';
     const flush=()=>{if(buf)body.append(document.createTextNode(buf));buf=''};
@@ -82,7 +84,7 @@ async function render(){
   }));
   if(id!==revision)return;
   if(failed){statusText.textContent='無法載入字型，請檢查網路後重試，或下載字型安裝。';return}
-  if(missing.size){statusText.textContent='虛線框標示本版未收錄的字元或組合（'+[...missing].slice(0,10).join('、')+'）。請更換文字或關閉原版對照後再儲存。';return}
+  if(missing.size){statusText.textContent='虛線框標示本版未收錄的字元或組合（'+[...missing].slice(0,10).join('、')+'）。請更換文字或關閉對照後再儲存。';return}
   statusText.textContent='';rows=next;save.disabled=false;
 }
 save.onclick=()=>{
@@ -109,7 +111,7 @@ save.onclick=()=>{
   ctx.fillStyle='#faf9f2';ctx.fillRect(0,0,width,h);ctx.textBaseline='middle';
   let y=40;
   for(const {lines,name,label} of blocks){
-    ctx.fillStyle=name==='Origin'?'#a9442a':'#09695e';
+    ctx.fillStyle=refs[name]?'#a9442a':'#09695e';
     ctx.font='500 36px system-ui';ctx.fillText(label.join('   /   '),90,y+46);
     y+=94;ctx.fillStyle='#153933';ctx.font='500 '+px+'px '+name;
     for(const line of lines){ctx.fillText(line,90,y+leading*.46);y+=leading}
@@ -117,7 +119,7 @@ save.onclick=()=>{
   }
   canvas.toBlob(blob=>{
     if(!blob){statusText.textContent='圖片生成失敗，請縮小字級後重試。';return}
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='YuranHan.png';a.click();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='YuranHan-1.050.png';a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   });
 };

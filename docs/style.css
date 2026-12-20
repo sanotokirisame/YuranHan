@@ -1,7 +1,9 @@
-@font-face{font-family:Sample;src:url(fonts/Bottom-sample.woff2);font-weight:500;font-display:swap}
-@font-face{font-family:CenterSample;src:url(fonts/Center-sample.woff2);font-weight:500;font-display:swap}
-@font-face{font-family:Bottom;src:url(fonts/Bottom.woff2);font-weight:500}
-@font-face{font-family:Center;src:url(fonts/Center.woff2);font-weight:500}
+@font-face{font-family:Silk;src:url(fonts/Bottom-1030.woff2);font-weight:500}
+@font-face{font-family:YOz;src:url(fonts/YOzRN__.ttf);font-weight:500}
+@font-face{font-family:Sample;src:url(fonts/Bottom-sample.woff2?v=1050);font-weight:500;font-display:swap}
+@font-face{font-family:CenterSample;src:url(fonts/Center-sample.woff2?v=1050);font-weight:500;font-display:swap}
+@font-face{font-family:Bottom;src:url(fonts/Bottom.woff2?v=1050);font-weight:500}
+@font-face{font-family:Center;src:url(fonts/Center.woff2?v=1050);font-weight:500}
 @font-face{font-family:Origin;src:url(fonts/Yozai-Medium.ttf);font-weight:500}
 *{box-sizing:border-box}
 :root{--ink:#103f3b;--main:#09695e;--red:#ac402a;--sub:#4e6763;--line:#d0dcd2;--cream:#faf9f2;--paint:#e7f1e9;accent-color:var(--main)}
@@ -61,7 +63,7 @@ textarea:focus{outline:none}
 .scale,.check,#save{gap:10px}
 #size{width:155px}
 output{min-width:50px;font:14px monospace}
-.check{margin-right:auto}
+.check{margin-left:auto}
 .check input{width:17px;height:17px}
 #save{color:var(--main);border:1px solid #9ab8a7;border-radius:6px;padding:5px 13px}
 .note,footer{color:var(--sub);font-size:14px;padding-top:10px}
@@ -85,4 +87,10 @@ section{padding-block:24px}.top{padding:16px 16px 0}.entry{gap:6px;padding:8px}.
 @media(max-width:505px){#samples{display:grid;grid-template-columns:repeat(3,1fr)}#samples button{padding-inline:1px}.hero:before{background:linear-gradient(90deg,#faf9f2 0%,#faf9f2ca 39%,transparent 72%)}}
 
 .languages{font-size:15px;display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:505px){#samples button:last-child{grid-column:1/-1}}
+@media(max-width:505px){#samples button{font-size:12px}}
+
+#baseline{border:1px solid #9ab8a7;background:#fffefa;color:var(--ink);border-radius:6px;padding:6px;font:inherit;margin-right:auto;max-width:100%}
+#samples button{white-space:nowrap}
+@media(min-width:1050px){#samples{gap:6px}#samples button{flex:1;padding-inline:6px}}
+@media(max-width:780px){.check{margin-left:0}}
+@media(max-width:415px){#baseline{padding:5px 1px;font-size:12px}.check{gap:2px}.check input{margin:0 3px 0 0}.tools{gap:5px}#reset{padding-inline:2px}#save{padding-inline:5px}}

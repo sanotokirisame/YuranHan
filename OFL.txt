@@ -6,6 +6,10 @@ Reference font: Gothic Nguyen Regular, MORI Takayuki (https://github.com/TKYKmor
 Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font
 Name 'Source'. Source is a trademark of Adobe in the United States
 and/or other countries.
+Copyright 2025-2026 LXGW (https://github.com/lxgw/LxgwWenkaiKR)
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+Copyright 2025-2026 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiKR)
+Copyright (c) 2022 PartyB0ssishere (1243062850@qq.com)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
